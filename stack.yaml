@@ -1,0 +1,26 @@
+version: 1.0
+provider:
+  name: openfaas
+  gateway: http://127.0.0.1:8080
+functions:
+  ready-go:
+    lang: golang-middleware
+    handler: ./ready-go
+    image: ttl.sh/alexellis/ready-go:0.0.1
+    annotations:
+      com.openfaas.ready.http.path: "/ready"
+
+  ready-py:
+    lang: python3-http
+    handler: ./ready-py
+    image: ttl.sh/alexellis/ready-py:latest
+    annotations:
+      com.openfaas.ready.http.path: "/ready"
+
+  ready-js:
+    lang: node22
+    handler: ./ready-js
+    image: ttl.sh/alexellis/ready-js:latest
+    annotations:
+      com.openfaas.ready.http.path: "/ready"
+
